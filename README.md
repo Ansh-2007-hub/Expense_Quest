@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="Expense Quest banner" width="100%" />
+  <img src=".github/assets/banner.png" alt="Expense Quest banner" width="100%" />
 </div>
 
 <h1 align="center">Expense Quest</h1>
