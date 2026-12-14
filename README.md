@@ -1,123 +1,128 @@
-# Expense Quest
+<div align="center">
+  <img src="docs/banner.svg" alt="Expense Quest banner" width="100%" />
+</div>
 
-**Make expense cleanup feel like a quest, then leave with a report you can use.**
+<h1 align="center">Expense Quest</h1>
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=20232A)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+<p align="center"><b>Turn expense cleanup into a quest you actually finish.</b></p>
 
-Expense Quest is a CSV-first expense organizer with a short RPG review loop. Import an expense export, check its columns and duplicate warnings, review suggested categories, and export a clean report when you are done. The game reflects real work: reviewing a transaction awards XP once, skipped transactions stay skipped, and achievements come from saved progress. The goal is to make a useful financial task easier to finish—not to bury it under game systems.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=20232A" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22+" />
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+</p>
 
-## Try it
+<p align="center">
+  <a href="https://expense-quest-qxabon.v2.appdeploy.ai/"><b>Live app</b></a> ·
+  <a href="https://expense-quest-api.onrender.com/api/health">API health</a> ·
+  <a href="./API_CONTRACT.md">API contract</a> ·
+  <a href="./public/sample-expenses.csv">Sample CSV</a>
+</p>
 
-- **Live app:** [expense-quest-qxabon.v2.appdeploy.ai](https://expense-quest-qxabon.v2.appdeploy.ai/)
-- **API health:** [expense-quest-api.onrender.com/api/health](https://expense-quest-api.onrender.com/api/health)
-- **Sample CSV:** [public/sample-expenses.csv](./public/sample-expenses.csv)
-- **API contract:** [API_CONTRACT.md](./API_CONTRACT.md)
+---
+
+Expense Quest is a CSV-first expense organizer with a short RPG review loop. Import an export from your bank, check the columns and duplicate warnings, review the suggested categories, and leave with a clean report.
+
+The game reflects real work. Reviewing a transaction awards XP once. Skipped transactions stay skipped. Achievements come from saved progress. The point is to make a useful financial task easier to finish, not to bury it under game systems.
+
+## At a glance
+
+| | |
+|---|---|
+| **Type** | Full-stack expense organizer |
+| **Frontend** | React 19, Vite 6, Lucide icons, CSS |
+| **API** | Node.js, Express 5, Multer, `csv-parse` |
+| **Data** | MongoDB Atlas, official Node.js driver |
+| **Live** | AppDeploy (frontend) + Render (API) |
 
 ## How it works
 
 1. **Import a CSV.** Preview the file, map unfamiliar columns, and review validation or duplicate warnings before creating a quest.
-2. **Review transactions.** Check the suggested category and its explanation, correct it when needed, then review, skip, or undo a review.
-3. **Track real progress.** Saved reviews move the quest forward, reduce the boss's health, and award XP once. Skips and category edits do not grant review XP.
-4. **Use the results.** Search and filter transactions, set a monthly budget, inspect spending insights, and download the categorized CSV or report.
+2. **Review transactions.** Check the suggested category and its explanation, correct it if needed, then review, skip or undo.
+3. **Track real progress.** Saved reviews move the quest forward, cut boss health and award XP once. Skips and category edits grant no review XP.
+4. **Use the results.** Search and filter, set a monthly budget, read spending insights, and download the categorized CSV or a print-friendly report.
 
-The app includes a sample expense CSV for a quick walkthrough. Use synthetic data when exploring the public deployment; see the privacy note below before uploading your own file.
+A sample expense file is included. Use synthetic data on the public deployment.
 
 ## Features
 
-- CSV preview, column mapping, common bank-header recognition, and input validation.
+- CSV preview, column mapping, common bank-header recognition and input validation.
 - Duplicate transaction-set detection before import.
-- Automatic category suggestions with explanations and editable categories.
-- Dungeon review flow with persistent skip state, undo, quest progress, boss health, and server-awarded XP.
-- Transaction manager with search, category and review filters, sorting, inline edits, bulk updates, and pagination.
-- Reports with category spending, merchant summaries, largest transactions, and monthly spending.
+- Automatic category suggestions with explanations, and editable categories.
+- Dungeon review flow with persistent skip state, undo, quest progress, boss health and server-awarded XP.
+- Transaction manager with search, filters, sorting, inline edits, bulk updates and pagination.
+- Reports with category spending, merchant summaries, largest transactions and monthly spending.
 - Monthly budgets stored in MongoDB and calculated from saved debit transactions.
 - Categorized CSV export and a print-friendly report.
 - Responsive layout with keyboard-accessible controls and reduced-motion support.
 
-## Technology
+## Architecture
 
-| Area | Tools |
-| --- | --- |
-| Frontend | React 19, Vite 6, Lucide icons, CSS |
-| API | Node.js, Express 5, Multer, `csv-parse` |
-| Database | MongoDB Atlas with the official Node.js driver |
-| Frontend hosting | AppDeploy |
-| API hosting | Render |
+```mermaid
+flowchart LR
+    B[Browser<br/>React + Vite] -->|HTTPS · JSON · CSV| A[Express API<br/>Render]
+    A --> D[(MongoDB Atlas)]
+    A --- CSV[CSV preview + quest]
+    A --- REV[Review · skip · undo · edits]
+    A --- PROG[Progress · achievements · budgets]
+    A --- REP[Reports + CSV export]
+```
 
-## Run locally
+The browser does not invent XP, spending totals or achievements. Reports and progress are calculated from saved records.
 
-### Requirements
+## Quick start
 
-- Node.js 22.5 or newer and npm.
-- A MongoDB connection for development. Use a separate development database or cluster; do not point local tests at production.
+Requirements: Node.js 22.5+ and a MongoDB connection for development.
 
-### Setup
-
-```sh
+```bash
 npm ci
-```
-
-Copy `.env.example` to `.env` and set `MONGODB_URI` to your development MongoDB connection. For example:
-
-```sh
-# macOS, Linux, or Git Bash
-cp .env.example .env
-
-# Windows PowerShell
-Copy-Item .env.example .env
-```
-
-Then start the frontend and API together:
-
-```sh
+cp .env.example .env      # set MONGODB_URI
 npm run dev
 ```
 
-Vite serves the frontend at `http://localhost:5173` and proxies `/api` requests to the Express API at `http://localhost:4000`. The API requires a working `MONGODB_URI` to start. To run only the API, use `npm run dev:api`; to run it without file watching, use `npm start`.
+Vite serves the frontend at `http://localhost:5173` and proxies `/api` to Express on `http://localhost:4000`. The API needs a working `MONGODB_URI` to start.
+
+| Script | Job |
+|---|---|
+| `npm run dev` | Frontend + API |
+| `npm run dev:api` | API only |
+| `npm start` | API without file watching |
+| `npm run build` | Production frontend in `dist/` |
+| `npm test` | Unit, API and interaction tests |
 
 ## Configuration
 
-| Variable | Local default | Production use |
-| --- | --- | --- |
-| `PORT` | `4000` | Set automatically by Render. The server binds to `0.0.0.0`. |
-| `MONGODB_URI` | Required | Store the Atlas connection string as a private Render environment variable. Never commit it or put it in frontend code. |
-| `MONGODB_DATABASE` | `expense_quest` | Database name used by the API. |
-| `FRONTEND_ORIGIN` | Local Vite origins and the live app origins | Comma-separated list of exact browser origins allowed by CORS. Production currently allows the AppDeploy URLs for this project. |
-| `MAX_UPLOAD_MB` | `5` | Maximum CSV upload size in megabytes. |
-| `MAX_CSV_ROWS` | `5000` | Maximum transactions accepted in a single quest (hard-capped at 10,000). |
-| `VITE_API_URL` | API default in the frontend | Optional public API base URL. Defaults to the production API in a production build; it must never contain credentials. |
+| Variable | Local default | Production |
+|---|---|---|
+| `PORT` | `4000` | Set by Render. The server binds `0.0.0.0` |
+| `MONGODB_URI` | Required | Private Render environment variable |
+| `MONGODB_DATABASE` | `expense_quest` | Database name |
+| `FRONTEND_ORIGIN` | Local Vite origins | Comma-separated exact origins for CORS |
+| `MAX_UPLOAD_MB` | `5` | Maximum upload size |
+| `MAX_CSV_ROWS` | `5000` | Rows per quest (hard cap 10,000) |
+| `VITE_API_URL` | API default | Optional public API base URL |
 
-See [`.env.example`](./.env.example) for the complete local template. `.env` files are ignored by Git.
+See [`.env.example`](./.env.example). `.env` files are ignored by Git.
 
-## Build and checks
+## API overview
 
-```sh
-npm run build
-npm test
-```
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | API and MongoDB status |
+| `POST` | `/api/auth/register` | Create an account, return a bearer session |
+| `POST` | `/api/auth/login` | Start a session |
+| `GET` | `/api/auth/me` | Validate the session |
+| `POST` | `/api/auth/logout` | Revoke the session |
+| `POST` | `/api/quests/preview` | Validate and categorize a CSV without saving |
+| `POST` | `/api/quests/upload` | Create a quest and store its transactions |
+| `GET` | `/api/quests/:id/report` | Spending summaries and insights |
+| `GET` | `/api/quests/:id/export` | Categorized CSV download |
+| `GET` / `PUT` | `/api/budgets/:currency` | Read or update a monthly budget |
 
-The production frontend is written to `dist/`. `npm test` runs the Node unit/API suite and Vitest interaction tests. The MongoDB API integration suite requires an explicit `TEST_MONGODB_URI` pointing to a dedicated replica-set database named `expense_quest_test_*`; it drops that test database afterward. The GitHub Actions workflow creates an isolated replica set so the integration suite runs in CI. Do not use production credentials or data for tests.
+The full route list, validation rules and response shapes are in [`API_CONTRACT.md`](./API_CONTRACT.md). Keep it in sync when API behaviour changes.
 
-## Architecture
-
-The React client sends requests to the Express API. The API validates and categorizes CSV rows, then stores quests, transactions, player progress, and budgets in MongoDB. Reports and progress are calculated from saved records; the browser does not invent XP, spending totals, or achievements.
-
-```text
-Browser (React + Vite)
-        │  HTTPS / JSON / CSV
-        ▼
-Express API (Render) ───── MongoDB Atlas
-        │
-        ├── CSV preview and quest creation
-        ├── Transaction review, skip, undo, and edits
-        ├── Player progress, achievements, and budgets
-        └── Reports and categorized CSV export
-```
-
-### Repository layout
+## Project structure
 
 ```text
 .
@@ -125,64 +130,33 @@ Express API (Render) ───── MongoDB Atlas
 │   ├── src/                 # Express routes, MongoDB, CSV and report logic
 │   └── test/                # API and domain tests
 ├── frontend/
-│   └── src/                 # React app, transaction manager, CSV tools and styles
+│   └── src/                 # React app, transaction manager, CSV tools
 ├── public/
-│   └── sample-expenses.csv  # Example file for trying the import flow
-├── API_CONTRACT.md          # Routes, payloads, and response shapes
-├── render.yaml              # Render Blueprint for the API service
-└── vite.config.js           # Vite setup and local API proxy
+│   └── sample-expenses.csv
+├── API_CONTRACT.md
+├── render.yaml              # Render Blueprint for the API
+└── vite.config.js
 ```
-
-## API overview
-
-The API base URL is `http://localhost:4000` locally and `https://expense-quest-api.onrender.com` in production. Important routes include:
-
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/health` | Checks API and MongoDB availability. |
-| `POST` | `/api/auth/register` | Creates an account and returns a short-lived bearer session. |
-| `POST` | `/api/auth/login` | Starts a bearer session for an existing account. |
-| `GET` | `/api/auth/me` | Validates the current bearer session. |
-| `POST` | `/api/auth/logout` | Revokes the current bearer session. |
-| `POST` | `/api/quests/preview` | Validates and categorizes a CSV without saving a quest. Requires account authorization. |
-| `POST` | `/api/quests/upload` | Creates a quest and stores its transactions. |
-| `GET` | `/api/quests/:id/report` | Returns spending summaries and insights. |
-| `GET` | `/api/quests/:id/export` | Downloads categorized transaction data as CSV. |
-| `GET` / `PUT` | `/api/budgets/:currency` | Reads or updates a monthly budget. |
-
-The complete route list, validation rules, and response formats are in [`API_CONTRACT.md`](./API_CONTRACT.md). Keep that contract in sync when changing API behavior.
 
 ## Deploy
 
-### API: Render + MongoDB Atlas
+**API — Render + MongoDB Atlas.** The [Render Blueprint](./render.yaml) builds the service from `backend/`.
 
-The [Render Blueprint](./render.yaml) creates the Express web service from `backend/`.
+1. Create an Atlas cluster and a database user.
+2. Allow the Render service in Atlas network access.
+3. Connect the repo to Render as a Blueprint and apply `render.yaml`.
+4. Set `MONGODB_URI` privately on the service.
+5. Set `FRONTEND_ORIGIN` to the deployed frontend origin.
+6. Check `https://<service>.onrender.com/api/health` returns `{"success":true,"status":"ok"}`.
 
-1. Create or select an Atlas cluster and a database user with access to the application database.
-2. Configure Atlas network access for the Render service.
-3. Connect the GitHub repository to Render as a Blueprint and apply `render.yaml`.
-4. Set `MONGODB_URI` privately in the Render service environment. Keep `MONGODB_DATABASE` as `expense_quest` unless you intentionally use another database.
-5. Set `FRONTEND_ORIGIN` to the exact deployed frontend origin.
-6. Verify `https://<your-render-service>.onrender.com/api/health` returns `{"success":true,"status":"ok"}`.
+**Frontend — AppDeploy.** Build with `npm run build` and publish through the existing app. Never put database credentials in frontend variables.
 
-Render uses the commands below from the `backend/` service root. MongoDB Atlas stores application data, so the service does not rely on Render's local filesystem for persistence.
+## Security and privacy
 
-```text
-Build:  npm ci --omit=dev
-Start:  npm start
-Health: /api/health
-```
+Accounts use salted scrypt password hashes and opaque, revocable bearer sessions. Quest, transaction, player, report, export and budget operations are scoped to the authenticated account. The API sets clickjacking, MIME-sniffing and referrer-policy headers, and rate-limits login and register by source IP and a one-way hash of the email.
 
-### Frontend: AppDeploy
-
-Build the frontend with `npm run build` and publish the updated frontend through the existing AppDeploy app. The deployed frontend uses the Render API URL by default. If you set `VITE_API_URL`, use the API's public base URL only—never put database credentials or private keys in frontend environment variables.
-
-## Privacy and security
-
-Accounts now use salted scrypt password hashes and opaque, revocable bearer sessions. Quest, transaction, player, report, export, and budget operations are scoped to the authenticated account. The API adds clickjacking, MIME-sniffing, and referrer-policy response headers, and applies bounded login/register throttling by source IP and a one-way hash of the normalized email. The sample CSV contains synthetic merchant names and amounts; use it for the public walkthrough. Legacy records created before account isolation have no owner and are intentionally not exposed to newly created accounts. The app does not provide email verification, password reset, or financial-advice services; avoid uploading files you are not authorized to process.
-
-For local development, keep `.env` and database credentials out of commits. Integration tests only accept `TEST_MONGODB_URI` whose database name begins `expense_quest_test_`; the suite drops that database when finished. Never set it to a production URI. GitHub Actions starts an isolated MongoDB replica set for the full integration run.
+The sample CSV has synthetic merchant names. Use it for the public walkthrough. The app has no email verification, no password reset and gives no financial advice.
 
 ## Contributing
 
-Changes are easiest to review when they preserve the documented API contract and keep game rewards tied to real, saved actions. Before opening a pull request, run `npm test` and `npm run build`, update `API_CONTRACT.md` when routes or response shapes change, and avoid including real transaction data in fixtures or screenshots.
+Preserve the documented API contract, and keep game rewards tied to real saved actions. Run `npm test` and `npm run build` before a pull request. Update `API_CONTRACT.md` when routes or response shapes change. Do not put real transaction data in fixtures or screenshots.
